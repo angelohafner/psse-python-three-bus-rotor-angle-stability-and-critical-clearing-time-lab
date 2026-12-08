@@ -1,21 +1,21 @@
-Get the Python code, editable cases, plots, and reproducible lab on GitHub:
+Get the Python code, editable cases, plots, and reproducible lab on GitHub.
 https://github.com/angelohafner/psse-python-three-bus-rotor-angle-stability-and-critical-clearing-time-lab
 
-Build a three-bus power system from scratch with PSS®E and Python. Use psspy to solve the power flow, initialize generator dynamics, apply a three-phase short circuit at bus 102, and export the rotor-angle channels.
+Build a three-bus power system from scratch with PSS®E and Python. As the narration names a bus, generator, load, or branch, the circuit and its corresponding Python code light up. See exactly when the short appears at bus 102 and when the two faulted branches open.
 
-The 280 ms case stays in synchronism. The 530 ms case loses synchronism. Use a sweep to estimate a critical clearing time of about 409.1 ms for this operating point and switching sequence, then generate an HTML report from the exported data. The repository also includes an independent SciPy model you can run without PSS®E.
+The 280 ms case stays in synchronism. The 530 ms case loses synchronism. Use a sweep to estimate a critical clearing time of about 409.1 ms for this operating point and switching sequence. Then generate an HTML report from the exported data. The repository includes an independent SciPy model you can run without PSS®E.
 
 00:00 The three-bus challenge
-00:12 Set up the psspy environment
-00:45 Build the network from scratch
-01:26 Solve and validate the power flow
-01:40 Configure dynamics and output channels
-02:10 Simulate the three-phase short circuit
-02:50 Execute and compare the trials
-03:33 Estimate the critical clearing time
-03:49 Generate plots, CSV data and a report
-04:16 Exercise: vary the fault duration
+00:13 Set up the psspy environment
+00:43 Build the network from scratch
+01:28 Solve and validate the power flow
+01:44 Configure dynamics and output channels
+02:12 Simulate the short circuit
+02:51 Execute and compare the trials
+03:37 Estimate the critical clearing time
+03:51 Generate plots, CSV data and a report
+04:18 Exercise: vary the fault duration
 
-Demonstration: PSS®E 35.6 and Python 3.11. English narration generated locally with KittenTTS (Kiki).
+Demonstration with PSS®E 35.6 and Python 3.11. English narration generated locally with KittenTTS (Jasper).
 
 #PowerSystems #PSSE #Python #TransientStability #RotorAngleStability

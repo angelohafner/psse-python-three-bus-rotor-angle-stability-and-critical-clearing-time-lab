@@ -1,0 +1,2012 @@
+{
+  "fps": 25,
+  "audio_sha256": "9d0ea8956fe50d18429dca2f339491484caf051bbb8d94cfd7aa74c82f6a706f",
+  "scenes": [
+    {
+      "title": "Build a PSS®E study in Python",
+      "word_match": 0.988,
+      "cues": [
+        {
+          "phrase": "these two generators",
+          "rows": [],
+          "parts": [
+            "g1",
+            "g2"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 19,
+          "end_frame": 49,
+          "spoken_start_s": 0.76,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "three-phase short circuit",
+          "rows": [],
+          "parts": [
+            "fault",
+            "bus102"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "durante_falta",
+          "start_frame": 77,
+          "end_frame": 125,
+          "spoken_start_s": 3.08,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "build this network",
+          "rows": [],
+          "parts": [
+            "bus101",
+            "bus102",
+            "bus201"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "pre_falta",
+          "start_frame": 125,
+          "end_frame": 155,
+          "spoken_start_s": 5.0,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "fault on bus one oh two",
+          "rows": [],
+          "parts": [
+            "fault",
+            "bus102"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "durante_falta",
+          "start_frame": 172,
+          "end_frame": 229,
+          "spoken_start_s": 6.88,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "rotor angles",
+          "rows": [],
+          "parts": [
+            "g1",
+            "g2"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 264,
+          "end_frame": 305,
+          "spoken_start_s": 10.58,
+          "interpolated_words": 0
+        }
+      ]
+    },
+    {
+      "title": "Select the Python interpreter",
+      "word_match": 0.935,
+      "cues": [
+        {
+          "phrase": "PowerShell",
+          "rows": [
+            0
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 8,
+          "end_frame": 27,
+          "spoken_start_s": 0.34,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "Python three eleven",
+          "rows": [
+            0
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 102,
+          "end_frame": 153,
+          "spoken_start_s": 4.1,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "Check the version",
+          "rows": [
+            1
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 264,
+          "end_frame": 303,
+          "spoken_start_s": 10.56,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "NumPy and Matplotlib",
+          "rows": [
+            3
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 304,
+          "end_frame": 356,
+          "spoken_start_s": 12.18,
+          "interpolated_words": 0
+        }
+      ]
+    },
+    {
+      "title": "Initialize the engine",
+      "word_match": 1.0,
+      "cues": [
+        {
+          "phrase": "installed release",
+          "rows": [
+            0
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 14,
+          "end_frame": 43,
+          "spoken_start_s": 0.58,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "P S S P Y",
+          "rows": [
+            1
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 46,
+          "end_frame": 83,
+          "spoken_start_s": 1.82,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "bus table",
+          "rows": [
+            3
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 99,
+          "end_frame": 125,
+          "spoken_start_s": 3.96,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "zero return code",
+          "rows": [
+            5
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 125,
+          "end_frame": 160,
+          "spoken_start_s": 4.98,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "checked function",
+          "rows": [
+            3,
+            5
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 192,
+          "end_frame": 216,
+          "spoken_start_s": 7.66,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "execution log",
+          "rows": [],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": true,
+          "state": "",
+          "start_frame": 294,
+          "end_frame": 327,
+          "spoken_start_s": 11.78,
+          "interpolated_words": 0
+        }
+      ]
+    },
+    {
+      "title": "Start an empty case and add buses",
+      "word_match": 1.0,
+      "cues": [
+        {
+          "phrase": "empty case",
+          "rows": [
+            0,
+            1
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 14,
+          "end_frame": 43,
+          "spoken_start_s": 0.56,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "hundred M V A base",
+          "rows": [],
+          "parts": [
+            "base"
+          ],
+          "plot": "",
+          "formula": true,
+          "note": false,
+          "state": "",
+          "start_frame": 44,
+          "end_frame": 83,
+          "spoken_start_s": 1.74,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "three bus records",
+          "rows": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 99,
+          "end_frame": 138,
+          "spoken_start_s": 3.96,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "Bus one oh one",
+          "rows": [
+            3
+          ],
+          "parts": [
+            "bus101"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 138,
+          "end_frame": 158,
+          "spoken_start_s": 5.52,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "P V generator",
+          "rows": [
+            3
+          ],
+          "parts": [
+            "g1"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 176,
+          "end_frame": 223,
+          "spoken_start_s": 7.06,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "one oh two",
+          "rows": [
+            4
+          ],
+          "parts": [
+            "bus102",
+            "fault"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 231,
+          "end_frame": 262,
+          "spoken_start_s": 9.22,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "Bus two oh one",
+          "rows": [
+            5
+          ],
+          "parts": [
+            "bus201",
+            "g2"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 262,
+          "end_frame": 283,
+          "spoken_start_s": 10.46,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "two hundred thirty kilovolts",
+          "rows": [
+            8,
+            9
+          ],
+          "parts": [
+            "base"
+          ],
+          "plot": "",
+          "formula": true,
+          "note": false,
+          "state": "",
+          "start_frame": 354,
+          "end_frame": 400,
+          "spoken_start_s": 14.18,
+          "interpolated_words": 0
+        }
+      ]
+    },
+    {
+      "title": "Add generation and demand",
+      "word_match": 1.0,
+      "cues": [
+        {
+          "phrase": "Plant data",
+          "rows": [
+            1,
+            2
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 3,
+          "end_frame": 25,
+          "spoken_start_s": 0.11,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "regulated voltage",
+          "rows": [
+            2
+          ],
+          "parts": [
+            "bus101",
+            "bus201"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 29,
+          "end_frame": 66,
+          "spoken_start_s": 1.16,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "Machine data",
+          "rows": [
+            3
+          ],
+          "parts": [
+            "g1",
+            "g2"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 66,
+          "end_frame": 91,
+          "spoken_start_s": 2.64,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "G one",
+          "rows": [
+            3
+          ],
+          "parts": [
+            "g1",
+            "bus101"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 123,
+          "end_frame": 141,
+          "spoken_start_s": 4.92,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "G two",
+          "rows": [
+            3
+          ],
+          "parts": [
+            "g2",
+            "bus201"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 178,
+          "end_frame": 201,
+          "spoken_start_s": 7.12,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "load data",
+          "rows": [
+            5,
+            8
+          ],
+          "parts": [
+            "load"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 241,
+          "end_frame": 267,
+          "spoken_start_s": 9.64,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "hundred forty megawatts and twenty-five megavars",
+          "rows": [
+            7
+          ],
+          "parts": [
+            "load"
+          ],
+          "plot": "",
+          "formula": true,
+          "note": false,
+          "state": "",
+          "start_frame": 271,
+          "end_frame": 348,
+          "spoken_start_s": 10.833,
+          "interpolated_words": 0
+        }
+      ]
+    },
+    {
+      "title": "Connect the three branches",
+      "word_match": 0.96,
+      "cues": [
+        {
+          "phrase": "bus one oh one to bus one oh two",
+          "rows": [
+            0
+          ],
+          "parts": [
+            "line101_102"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 6,
+          "end_frame": 75,
+          "spoken_start_s": 0.26,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "bus one oh two to bus two oh one",
+          "rows": [
+            1
+          ],
+          "parts": [
+            "line102_201"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 104,
+          "end_frame": 167,
+          "spoken_start_s": 4.18,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "direct line",
+          "rows": [
+            2
+          ],
+          "parts": [
+            "line101_201"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 190,
+          "end_frame": 217,
+          "spoken_start_s": 7.62,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "circuit I D and the reactance",
+          "rows": [
+            0,
+            1,
+            2,
+            4,
+            6
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 290,
+          "end_frame": 344,
+          "spoken_start_s": 11.62,
+          "interpolated_words": 0
+        }
+      ]
+    },
+    {
+      "title": "Solve and inspect the power flow",
+      "word_match": 0.914,
+      "cues": [
+        {
+          "phrase": "Newton power flow",
+          "rows": [
+            0
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 7,
+          "end_frame": 42,
+          "spoken_start_s": 0.28,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "converged",
+          "rows": [
+            1
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 61,
+          "end_frame": 89,
+          "spoken_start_s": 2.44,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "generators share the active load",
+          "rows": [
+            7,
+            8,
+            9
+          ],
+          "parts": [
+            "g1",
+            "g2",
+            "load"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 89,
+          "end_frame": 143,
+          "spoken_start_s": 3.56,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "generator bus voltages",
+          "rows": [
+            7,
+            8,
+            9
+          ],
+          "parts": [
+            "bus101",
+            "bus201"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 148,
+          "end_frame": 191,
+          "spoken_start_s": 5.94,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "Save the solved case",
+          "rows": [
+            2
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 224,
+          "end_frame": 263,
+          "spoken_start_s": 8.96,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "export the raw data",
+          "rows": [
+            3,
+            4
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 266,
+          "end_frame": 314,
+          "spoken_start_s": 10.62,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "reopen the exported file",
+          "rows": [
+            5
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 314,
+          "end_frame": 365,
+          "spoken_start_s": 12.56,
+          "interpolated_words": 0
+        }
+      ]
+    },
+    {
+      "title": "Convert the case for dynamics",
+      "word_match": 1.0,
+      "cues": [
+        {
+          "phrase": "Convert the load",
+          "rows": [
+            0,
+            1,
+            2
+          ],
+          "parts": [
+            "load"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 3,
+          "end_frame": 28,
+          "spoken_start_s": 0.11,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "convert the generators",
+          "rows": [
+            3
+          ],
+          "parts": [
+            "g1",
+            "g2"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 55,
+          "end_frame": 85,
+          "spoken_start_s": 2.18,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "Order",
+          "rows": [
+            4
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 104,
+          "end_frame": 118,
+          "spoken_start_s": 4.18,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "factor",
+          "rows": [
+            5
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 118,
+          "end_frame": 134,
+          "spoken_start_s": 4.7,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "solve that network",
+          "rows": [
+            6
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 134,
+          "end_frame": 179,
+          "spoken_start_s": 5.36,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "classical machine models from the generated D Y R file",
+          "rows": [
+            8,
+            9
+          ],
+          "parts": [
+            "g1",
+            "g2"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 180,
+          "end_frame": 268,
+          "spoken_start_s": 7.2,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "inertia and damping",
+          "rows": [],
+          "parts": [
+            "g1",
+            "g2"
+          ],
+          "plot": "",
+          "formula": true,
+          "note": false,
+          "state": "",
+          "start_frame": 281,
+          "end_frame": 323,
+          "spoken_start_s": 11.24,
+          "interpolated_words": 0
+        }
+      ]
+    },
+    {
+      "title": "Choose channels and save a snapshot",
+      "word_match": 0.988,
+      "cues": [
+        {
+          "phrase": "rotor angles and speeds",
+          "rows": [
+            0,
+            1,
+            2
+          ],
+          "parts": [
+            "g1",
+            "g2"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 26,
+          "end_frame": 70,
+          "spoken_start_s": 1.06,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "electrical powers",
+          "rows": [
+            0
+          ],
+          "parts": [
+            "g1",
+            "g2"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 70,
+          "end_frame": 108,
+          "spoken_start_s": 2.8,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "voltage at the fault bus",
+          "rows": [
+            4
+          ],
+          "parts": [
+            "bus102"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 108,
+          "end_frame": 156,
+          "spoken_start_s": 4.34,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "Save them in a snapshot",
+          "rows": [
+            5
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 156,
+          "end_frame": 201,
+          "spoken_start_s": 6.22,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "restore that snapshot",
+          "rows": [
+            8
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 219,
+          "end_frame": 252,
+          "spoken_start_s": 8.78,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "converted case",
+          "rows": [
+            7
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 252,
+          "end_frame": 299,
+          "spoken_start_s": 10.08,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "dot out file",
+          "rows": [
+            9
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 304,
+          "end_frame": 333,
+          "spoken_start_s": 12.14,
+          "interpolated_words": 0
+        }
+      ]
+    },
+    {
+      "title": "Define the fault-clearing event",
+      "word_match": 1.0,
+      "cues": [
+        {
+          "phrase": "one second",
+          "rows": [
+            1
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": true,
+          "note": false,
+          "state": "",
+          "start_frame": 5,
+          "end_frame": 31,
+          "spoken_start_s": 0.2,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "three-phase short circuit",
+          "rows": [
+            0
+          ],
+          "parts": [
+            "fault"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 64,
+          "end_frame": 104,
+          "spoken_start_s": 2.54,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "bus one oh two",
+          "rows": [
+            0
+          ],
+          "parts": [
+            "bus102",
+            "fault"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 104,
+          "end_frame": 148,
+          "spoken_start_s": 4.16,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "fault duration",
+          "rows": [
+            4,
+            5
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": true,
+          "note": false,
+          "state": "",
+          "start_frame": 148,
+          "end_frame": 172,
+          "spoken_start_s": 5.92,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "clearing time",
+          "rows": [
+            6
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": true,
+          "note": false,
+          "state": "",
+          "start_frame": 177,
+          "end_frame": 215,
+          "spoken_start_s": 7.08,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "both lines incident",
+          "rows": [],
+          "parts": [
+            "line101_102",
+            "line102_201"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 215,
+          "end_frame": 251,
+          "spoken_start_s": 8.6,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "direct route",
+          "rows": [],
+          "parts": [
+            "line101_201"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 286,
+          "end_frame": 311,
+          "spoken_start_s": 11.46,
+          "interpolated_words": 0
+        }
+      ]
+    },
+    {
+      "title": "Run, clear and verify the trips",
+      "word_match": 1.0,
+      "cues": [
+        {
+          "phrase": "fault time",
+          "rows": [
+            0,
+            1
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "pre_falta",
+          "start_frame": 13,
+          "end_frame": 38,
+          "spoken_start_s": 0.52,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "actual start time",
+          "rows": [
+            2
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 40,
+          "end_frame": 77,
+          "spoken_start_s": 1.58,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "Apply the solid fault",
+          "rows": [
+            3,
+            4
+          ],
+          "parts": [
+            "fault",
+            "bus102"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "durante_falta",
+          "start_frame": 77,
+          "end_frame": 110,
+          "spoken_start_s": 3.08,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "advance to the clearing time",
+          "rows": [
+            6,
+            7
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 110,
+          "end_frame": 158,
+          "spoken_start_s": 4.4,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "actual clearing time",
+          "rows": [
+            8
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 158,
+          "end_frame": 196,
+          "spoken_start_s": 6.3,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "Clear the fault",
+          "rows": [
+            9
+          ],
+          "parts": [
+            "fault"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 196,
+          "end_frame": 210,
+          "spoken_start_s": 7.82,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "trip bus one oh two",
+          "rows": [
+            10
+          ],
+          "parts": [
+            "bus102",
+            "line101_102",
+            "line102_201"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "pos_falta",
+          "start_frame": 210,
+          "end_frame": 240,
+          "spoken_start_s": 8.42,
+          "interpolated_words": 0
+        }
+      ]
+    },
+    {
+      "title": "Inspect the post-fault network",
+      "word_match": 0.953,
+      "cues": [
+        {
+          "phrase": "two open sections",
+          "rows": [],
+          "parts": [
+            "line101_102",
+            "line102_201"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 12,
+          "end_frame": 48,
+          "spoken_start_s": 0.46,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "direct line",
+          "rows": [],
+          "parts": [
+            "line101_201"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 48,
+          "end_frame": 73,
+          "spoken_start_s": 1.94,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "G one and G two",
+          "rows": [],
+          "parts": [
+            "g1",
+            "g2"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 80,
+          "end_frame": 131,
+          "spoken_start_s": 3.22,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "load stays connected",
+          "rows": [],
+          "parts": [
+            "load",
+            "bus201"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 131,
+          "end_frame": 169,
+          "spoken_start_s": 5.24,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "branch status zero",
+          "rows": [
+            0,
+            1,
+            2
+          ],
+          "parts": [
+            "line101_102",
+            "line102_201"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 199,
+          "end_frame": 239,
+          "spoken_start_s": 7.96,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "one for the direct line",
+          "rows": [
+            5,
+            6,
+            7
+          ],
+          "parts": [
+            "line101_201"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 266,
+          "end_frame": 316,
+          "spoken_start_s": 10.66,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "fifteen seconds",
+          "rows": [
+            9
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 334,
+          "end_frame": 370,
+          "spoken_start_s": 13.38,
+          "interpolated_words": 0
+        }
+      ]
+    },
+    {
+      "title": "Run the complete lab",
+      "word_match": 1.0,
+      "cues": [
+        {
+          "phrase": "PowerShell command",
+          "rows": [
+            0
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 12,
+          "end_frame": 46,
+          "spoken_start_s": 0.5,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "fresh output folder",
+          "rows": [
+            0
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 46,
+          "end_frame": 97,
+          "spoken_start_s": 1.86,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "two results",
+          "rows": [
+            3,
+            4
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 189,
+          "end_frame": 231,
+          "spoken_start_s": 7.56,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "two hundred eighty millisecond",
+          "rows": [
+            3
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 231,
+          "end_frame": 259,
+          "spoken_start_s": 9.24,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "five hundred thirty millisecond",
+          "rows": [
+            4
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 288,
+          "end_frame": 335,
+          "spoken_start_s": 11.54,
+          "interpolated_words": 0
+        }
+      ]
+    },
+    {
+      "title": "Read the .out and unwrap the angles",
+      "word_match": 0.949,
+      "cues": [
+        {
+          "phrase": "dot out",
+          "rows": [
+            1
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 17,
+          "end_frame": 39,
+          "spoken_start_s": 0.68,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "Dyntools",
+          "rows": [
+            0,
+            1
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 52,
+          "end_frame": 72,
+          "spoken_start_s": 2.1,
+          "interpolated_words": 1
+        },
+        {
+          "phrase": "Subtract the two rotor angles",
+          "rows": [
+            3
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": true,
+          "note": false,
+          "state": "",
+          "start_frame": 72,
+          "end_frame": 110,
+          "spoken_start_s": 2.86,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "unwrap the difference",
+          "rows": [
+            4
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": true,
+          "note": false,
+          "state": "",
+          "start_frame": 110,
+          "end_frame": 143,
+          "spoken_start_s": 4.4,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "full turn",
+          "rows": [
+            4
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": true,
+          "state": "",
+          "start_frame": 216,
+          "end_frame": 248,
+          "spoken_start_s": 8.64,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "both individual angles",
+          "rows": [
+            3
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 248,
+          "end_frame": 293,
+          "spoken_start_s": 9.94,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "export the arrays to C S V",
+          "rows": [
+            5
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 293,
+          "end_frame": 343,
+          "spoken_start_s": 11.72,
+          "interpolated_words": 0
+        }
+      ]
+    },
+    {
+      "title": "Compare stable and unstable swings",
+      "word_match": 1.0,
+      "cues": [
+        {
+          "phrase": "shaded fault intervals",
+          "rows": [],
+          "parts": [],
+          "plot": "fault_bands",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 13,
+          "end_frame": 65,
+          "spoken_start_s": 0.52,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "two hundred eighty milliseconds",
+          "rows": [],
+          "parts": [],
+          "plot": "stable_title",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 66,
+          "end_frame": 105,
+          "spoken_start_s": 2.62,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "relative angle swings and settles",
+          "rows": [],
+          "parts": [],
+          "plot": "stable_curve",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 115,
+          "end_frame": 178,
+          "spoken_start_s": 4.6,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "five hundred thirty milliseconds",
+          "rows": [],
+          "parts": [],
+          "plot": "unstable_title",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 178,
+          "end_frame": 221,
+          "spoken_start_s": 7.14,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "separation keeps growing",
+          "rows": [],
+          "parts": [],
+          "plot": "unstable_curve",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 234,
+          "end_frame": 279,
+          "spoken_start_s": 9.34,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "this dot",
+          "rows": [],
+          "parts": [],
+          "plot": "pole_slip",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 279,
+          "end_frame": 307,
+          "spoken_start_s": 11.16,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "first pole slip",
+          "rows": [],
+          "parts": [],
+          "plot": "pole_slip",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 388,
+          "end_frame": 419,
+          "spoken_start_s": 15.52,
+          "interpolated_words": 0
+        }
+      ]
+    },
+    {
+      "title": "Bracket the critical clearing time",
+      "word_match": 0.962,
+      "cues": [
+        {
+          "phrase": "one stable fault duration",
+          "rows": [
+            0
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 6,
+          "end_frame": 49,
+          "spoken_start_s": 0.26,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "one unstable duration",
+          "rows": [
+            1
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 52,
+          "end_frame": 92,
+          "spoken_start_s": 2.08,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "Test the midpoint",
+          "rows": [
+            2
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": true,
+          "note": false,
+          "state": "",
+          "start_frame": 92,
+          "end_frame": 123,
+          "spoken_start_s": 3.7,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "fine integration step",
+          "rows": [
+            3
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 213,
+          "end_frame": 253,
+          "spoken_start_s": 8.54,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "midpoint estimate",
+          "rows": [
+            2
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": true,
+          "note": false,
+          "state": "",
+          "start_frame": 263,
+          "end_frame": 290,
+          "spoken_start_s": 10.52,
+          "interpolated_words": 0
+        }
+      ]
+    },
+    {
+      "title": "Build the engineering report",
+      "word_match": 0.975,
+      "cues": [
+        {
+          "phrase": "stable case C S V",
+          "rows": [
+            0
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 12,
+          "end_frame": 68,
+          "spoken_start_s": 0.48,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "relative rotor angle against time",
+          "rows": [
+            1
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 68,
+          "end_frame": 122,
+          "spoken_start_s": 2.7,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "save the figure",
+          "rows": [
+            2
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 122,
+          "end_frame": 162,
+          "spoken_start_s": 4.88,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "J S O N summary",
+          "rows": [
+            4
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 162,
+          "end_frame": 214,
+          "spoken_start_s": 6.488,
+          "interpolated_words": 1
+        },
+        {
+          "phrase": "clearing-time estimate",
+          "rows": [
+            5
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 217,
+          "end_frame": 249,
+          "spoken_start_s": 8.7,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "engineering report",
+          "rows": [],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": true,
+          "state": "",
+          "start_frame": 320,
+          "end_frame": 353,
+          "spoken_start_s": 12.82,
+          "interpolated_words": 0
+        }
+      ]
+    },
+    {
+      "title": "Export and open the report",
+      "word_match": 0.976,
+      "cues": [
+        {
+          "phrase": "report builder",
+          "rows": [
+            0
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 10,
+          "end_frame": 33,
+          "spoken_start_s": 0.38,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "H T M L file",
+          "rows": [
+            2
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 41,
+          "end_frame": 88,
+          "spoken_start_s": 1.64,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "solved voltages",
+          "rows": [
+            2
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 88,
+          "end_frame": 117,
+          "spoken_start_s": 3.54,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "rotor curves",
+          "rows": [
+            3
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 117,
+          "end_frame": 138,
+          "spoken_start_s": 4.68,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "clearing-time bracket",
+          "rows": [
+            4
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 138,
+          "end_frame": 170,
+          "spoken_start_s": 5.54,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "angle plot and sweep plot",
+          "rows": [
+            3,
+            4
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 222,
+          "end_frame": 277,
+          "spoken_start_s": 8.9,
+          "interpolated_words": 0
+        }
+      ]
+    },
+    {
+      "title": "Change the duration and predict the result",
+      "word_match": 0.86,
+      "cues": [
+        {
+          "phrase": "fault on bus one oh two",
+          "rows": [],
+          "parts": [
+            "fault",
+            "bus102"
+          ],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 36,
+          "end_frame": 83,
+          "spoken_start_s": 1.42,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "three hundred eighty milliseconds",
+          "rows": [
+            4,
+            8
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 83,
+          "end_frame": 128,
+          "spoken_start_s": 3.32,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "four hundred thirty milliseconds",
+          "rows": [
+            4,
+            9
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 128,
+          "end_frame": 173,
+          "spoken_start_s": 5.14,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "Run both",
+          "rows": [
+            6
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 173,
+          "end_frame": 191,
+          "spoken_start_s": 6.92,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "new directory",
+          "rows": [
+            2,
+            5
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 191,
+          "end_frame": 230,
+          "spoken_start_s": 7.64,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "stable and unstable results",
+          "rows": [
+            8,
+            9
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 230,
+          "end_frame": 288,
+          "spoken_start_s": 9.18,
+          "interpolated_words": 0
+        },
+        {
+          "phrase": "two durations closer to the boundary",
+          "rows": [
+            4
+          ],
+          "parts": [],
+          "plot": "",
+          "formula": false,
+          "note": false,
+          "state": "",
+          "start_frame": 288,
+          "end_frame": 342,
+          "spoken_start_s": 11.54,
+          "interpolated_words": 0
+        }
+      ]
+    }
+  ]
+}

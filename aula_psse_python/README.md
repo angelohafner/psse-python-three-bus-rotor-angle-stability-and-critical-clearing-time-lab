@@ -66,9 +66,9 @@ Compare the achieved durations with the CCT bracket. Include both $\Delta\delta(
 
 ## Rebuild the video
 
-`produzir_video.py` uses the recorded English narration and scene timings bundled in `narracao/`. It requires FFmpeg, LaTeX with `dvipng`, Pillow, Pygments, NumPy and Matplotlib. The slides pair code excerpts with the corresponding circuit state for network setup, simulation and the exercise. Open the lab source for the complete argument lists and return-code checks.
+`produzir_video.py` uses the recorded English narration, cue timings and captions bundled in `narracao/`. It requires FFmpeg, LaTeX with `dvipng`, Pillow, Pygments, NumPy, Matplotlib and Schemdraw. The slides pair code excerpts with the circuit. The lines, buses, switches, formulas and plotted results are highlighted when the corresponding words are spoken. Open the lab source for the complete argument lists and return-code checks.
 
-`desenhar_unifilar.py --video-only` regenerates the compact figures with Schemdraw. To revise the narration, edit `SCRIPT` in `trocar_narracao.py`. The script runs KittenTTS Mini 0.8 locally and sets the slide lengths from the new English narration. To prepare an isolated voice environment, run the following from the project root.
+`desenhar_unifilar.py --video-only` regenerates the compact figures with Schemdraw. The English voice is Jasper from KittenTTS Mini 0.8. To revise the narration, edit `SCRIPT` in `trocar_narracao.py` and the matching phrases in `destaques_aula.py`. To prepare an isolated voice environment, run the following from the project root.
 
 ```powershell
 & $py311 -m venv .venv-voice
@@ -80,6 +80,12 @@ Save `config.json`, `kitten_tts_mini_v0_8.onnx` and `voices.npz` from the model 
 
 ```powershell
 & $voicePython -B .\aula_psse_python\trocar_narracao.py --modelo .\kitten-tts-mini --saida .\aula_psse_python\narracao
+```
+
+After re-recording, regenerate the cue times and subtitles with `sincronizar_destaques.py`. Set `$asrPython` to an interpreter with `faster-whisper` installed and point `--modelo-asr` at a downloaded English model directory.
+
+```powershell
+& $asrPython -B .\aula_psse_python\sincronizar_destaques.py --narracao .\aula_psse_python\narracao --modelo-asr .\whisper-base-en
 & $py311 -B .\aula_psse_python\produzir_video.py
 ```
 

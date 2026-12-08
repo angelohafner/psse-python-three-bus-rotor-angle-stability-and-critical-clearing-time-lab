@@ -3,6 +3,8 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from functools import lru_cache
+from hashlib import file_digest
 import json
 import os
 from pathlib import Path
@@ -21,13 +23,19 @@ WORK = HERE / "_construcao"
 FPS = 25
 BG, INK, MUTED = "#eef4f8", "#172e43", "#415d70"
 TEAL, TINT, PANEL = "#00868b", "#94e2dd", "#11293e"
+ACCENT, ACCENT_LIGHT = "#a95506", "#ffca78"
 MOVIE = HERE / "psse_with_python_from_scratch_en.mp4"
 FONT = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
 
 os.environ.setdefault("MPLCONFIGDIR", str(WORK / "mpl"))
 import matplotlib.image  # registers mpl.image for TexManager
+from matplotlib import rc_context
+from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.colors import to_rgb
+from matplotlib.figure import Figure
 from matplotlib.texmanager import TexManager
+
+from desenhar_unifilar import STATES, VIDEO_PARTS, draw_video_state
 
 
 @dataclass(frozen=True)
@@ -65,7 +73,7 @@ def scenes(summary, source, report, exercise):
               "Let's build a power system from an empty P S S E case. We'll wire up two generators and a load, put them "
               "through a three phase short circuit, and find out how long the fault can stay on before the rotors slip out of step. "
               "Then we'll turn the results into a report you can reproduce with one command.",
-              image=HERE / "figuras/unifilar_pre_falta.png", chapter="The three-bus challenge"),
+              image=before, chapter="The three-bus challenge"),
         Scene("Select the Python interpreter", "PowerShell · open in the project folder",
               "Start with the Python interpreter supported by your P S S E installation. For this lab that's Python three eleven, "
               "sixty-four bit, with P S S E thirty-five point six. Point the variable at your executable, verify its version, "
@@ -141,6 +149,7 @@ def scenes(summary, source, report, exercise):
                      "p.save(str(sav))",
                      "p.rawd_2(0, 1, [1, 1, 1, 0, 0, 0, 0],",
                      "         0, str(raw))",
+                     "p.read(0, str(raw))",
                      "",
                      "# Bus      MW     MVAr     V (pu)", *names),
               "Solved generator outputs and bus voltages from the lab run.",
@@ -208,7 +217,7 @@ def scenes(summary, source, report, exercise):
                  "p.dist_clear_fault(1)",
                  "p.dist_bus_trip(fault_bus)"),
               "Clear the short and trip bus 102 at the same simulation time.",
-              image=during),
+              image=before),
         Scene("Inspect the post-fault network", "The bus trip removes both lines on the faulted route",
               "Here's the network after the trip. The route through bus one oh two is open at both sections. "
               "The direct line still links the generators and the load remains connected. The code checks these states "
@@ -238,7 +247,8 @@ def scenes(summary, source, report, exercise):
               "the relative angle keeps advancing and the machines lose synchronism.",
               "Python · from a native channel file to analysis arrays", ("from dyntools import CHNF", "_, labels, data = CHNF(str(path), outvrsn=0).get_data()", "",
                     "theta = samples['angle_g1_deg'] - samples['angle_g2_deg']",
-                    "delta = np.unwrap(theta, period=360.0)"),
+                    "delta = np.unwrap(theta, period=360.0)",
+                    'save_trace(out_dir / "estavel.csv", samples)'),
               "A full relative electrical turn is the pole-slip criterion used in this case.",
               r"$\Delta\delta=\mathrm{unwrap}(\delta_1-\delta_2)$"),
         Scene("Compare stable and unstable swings", proof,
@@ -274,7 +284,8 @@ def scenes(summary, source, report, exercise):
               "report for reuse in your own lab write-up.",
               "PowerShell · generate the HTML report", (
                  r"& $py311 -B .\aula_psse_python\gerar_relatorio.py --resultados .\aula_psse_python\minha_simulacao", "",
-                 r"# Open minha_simulacao\relatorio\relatorio.html", "# Graphs: angulos.png and varredura.png"),
+                 r"# Open minha_simulacao\relatorio\relatorio.html",
+                 "# Rotor angles: angulos.png", "# Clearing-time sweep: varredura.png"),
               "The plots and report can be regenerated from the exported tables."),
         Scene("Change the duration and predict the result", "Hands-on exercise · keep the circuit and clearing sequence fixed",
               "Your turn! Predict the outcome for three hundred eighty and four hundred thirty milliseconds. Run both durations "
@@ -299,7 +310,7 @@ def font(size, face="segoeui.ttf"):
     return ImageFont.truetype(str(FONT / face), size)
 
 
-def code_panel(draw, scene, box, shared):
+def code_panel(draw, scene, box, shared, hot_rows):
     left, top, right, bottom = box
     inset = 36
     draw.rounded_rectangle(box, 28, fill=PANEL)
@@ -319,8 +330,13 @@ def code_panel(draw, scene, box, shared):
     if shared:
         first_row += max(0, (bottom - first_row - row_units * stride - 28) / 2)
     y = first_row
-    for line in scene.code:
+    for index, line in enumerate(scene.code):
         x = left + inset
+        if index in hot_rows:
+            draw.rounded_rectangle((left + 15, round(y - 4), right - 15, round(y + size + 6)),
+                                   radius=8, fill="#2d4252", outline=ACCENT_LIGHT, width=2)
+            draw.rounded_rectangle((left + 16, round(y - 2), left + 21, round(y + size + 4)),
+                                   radius=2, fill=ACCENT_LIGHT)
         for token, value in lex(line, lexer):
             color = "#eef5fa"
             if token in Comment:
@@ -335,40 +351,103 @@ def code_panel(draw, scene, box, shared):
         y += stride if line or not shared else stride * 0.52
 
 
-def place_figure(canvas, path, box):
+@lru_cache(maxsize=18)
+def focused_schematic(state, parts):
+    with rc_context({"font.family": "DejaVu Sans", "mathtext.fontset": "dejavusans"}):
+        figure = Figure(figsize=(1920 / 180, 1200 / 180), dpi=180, facecolor="#ffffff")
+        plot = FigureCanvasAgg(figure)
+        axes = figure.add_axes((0, 0, 1, 1))
+        draw_video_state(axes, state, active=parts)
+        plot.draw()
+        return Image.fromarray(np.array(plot.buffer_rgba()))
+
+
+def place_figure(canvas, path, box, parts=()):
     left, top, right, bottom = box
-    with Image.open(path) as source:
-        figure = source.convert("RGBA")
+    if parts:
+        state = path.stem.removeprefix("unifilar_video_")
+        figure = focused_schematic(state, tuple(sorted(parts))).copy()
+    else:
+        with Image.open(path) as source:
+            figure = source.convert("RGBA")
     figure.thumbnail((right - left, bottom - top), Image.Resampling.LANCZOS)
     x = left + (right - left - figure.width) // 2
     y = top + (bottom - top - figure.height) // 2
     canvas.paste(figure, (x, y), figure)
+    return x, y, figure.width, figure.height
 
 
-def main_frame(scene):
+PLOT_BOXES = {
+    "fault_bands": ((0.117, 0.039, 0.170, 0.927), (0.622, 0.039, 0.722, 0.927)),
+    "stable_title": ((0.048, 0.005, 0.242, 0.043),),
+    "unstable_title": ((0.553, 0.005, 0.765, 0.043),),
+}
+PLOT_POINTS = {
+    "stable_curve": (0.333, 0.592, 0.032, -0.075),
+    "unstable_curve": (0.857, 0.737, 0.040, 0.080),
+    "pole_slip": (0.770, 0.839, 0.060, 0.050),
+}
+
+
+def point_to_plot(draw, bounds, target):
+    x, y, width, height = bounds
+    if target in PLOT_BOXES:
+        for left, top, right, bottom in PLOT_BOXES[target]:
+            draw.rounded_rectangle((x + left * width, y + top * height, x + right * width, y + bottom * height),
+                                   radius=6, outline=ACCENT, width=5)
+        return
+    xx, yy, dx, dy = PLOT_POINTS[target]
+    tip = np.array([x + xx * width, y + yy * height])
+    start = tip + np.array([dx * width, dy * height])
+    direction = (tip - start) / np.linalg.norm(tip - start)
+    perpendicular = np.array([-direction[1], direction[0]])
+    head = tip - 25 * direction
+    draw.line([tuple(start), tuple(head)], fill="white", width=13)
+    draw.line([tuple(start), tuple(head)], fill=ACCENT, width=7)
+    draw.polygon([tuple(tip), tuple(head + 12 * perpendicular), tuple(head - 12 * perpendicular)], fill=ACCENT)
+    if target == "pole_slip":
+        cx, cy = tip
+        draw.ellipse((cx - 14, cy - 14, cx + 14, cy + 14), outline=ACCENT, width=4)
+
+
+def main_frame(scene, cue=None, state=""):
+    cue = cue or {}
+    rows = cue.get("rows", ())
+    parts = cue.get("parts", ())
+    image_path = HERE / "figuras" / f"unifilar_video_{state}.png" if state else scene.image
     canvas = Image.new("RGB", (1920, 1080), BG)
     d = ImageDraw.Draw(canvas)
     d.rectangle((0, 0, 1920, 14), fill=TEAL)
     title_font = font(57, "segoeuib.ttf")
     d.text((78, 48), scene.title, font=title_font, fill=INK)
     d.text((82, 133), scene.subtitle, font=font(29), fill=MUTED)
-    shared = bool(scene.image and scene.code)
+    shared = bool(image_path and scene.code)
     if shared:
         bottom = 879 if scene.math else 917
-        code_panel(d, scene, (78, 213, 932, bottom), shared=True)
+        code_panel(d, scene, (78, 213, 932, bottom), shared=True, hot_rows=rows)
         d.rounded_rectangle((958, 213, 1842, bottom), 28, fill="white")
-        place_figure(canvas, scene.image, (969, 229, 1831, bottom - 16))
-    elif scene.image:
-        place_figure(canvas, scene.image, (80, 185, 1840, 1035))
+        place_figure(canvas, image_path, (969, 229, 1831, bottom - 16), parts)
+    elif image_path:
+        bounds = place_figure(canvas, image_path, (80, 185, 1840, 1035), parts)
+        if cue.get("plot"):
+            point_to_plot(d, bounds, cue["plot"])
     else:
         bottom = 835 if scene.math else 892
-        code_panel(d, scene, (78, 222, 1842, bottom), shared=False)
+        code_panel(d, scene, (78, 222, 1842, bottom), shared=False, hot_rows=rows)
     if scene.math:
         rgba = TexManager.get_rgba(scene.math, fontsize=33, dpi=110, rgb=to_rgb(INK))
         formula = Image.fromarray(np.round(rgba * 255).astype(np.uint8))
-        canvas.paste(formula, ((1920 - formula.width) // 2, 909 if shared else 863), formula)
+        x, y = (1920 - formula.width) // 2, 909 if shared else 863
+        if cue.get("formula"):
+            d.rounded_rectangle((x - 25, y - 12, x + formula.width + 25, y + formula.height + 12),
+                                radius=13, fill="#fff0d4", outline=ACCENT, width=3)
+        canvas.paste(formula, (x, y), formula)
     if scene.note:
-        d.text((82, 1010 if scene.math else 962), scene.note, font=font(27), fill=MUTED)
+        y = 1010 if scene.math else 962
+        active_note = cue.get("note", False)
+        if active_note:
+            d.rounded_rectangle((68, y - 3, 74, y + 34), radius=3, fill=ACCENT)
+        d.text((82, y), scene.note, font=font(27), fill=ACCENT if active_note else MUTED)
     return canvas
 
 
@@ -380,9 +459,54 @@ def ffmpeg(*args):
     run("ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *args)
 
 
-def render(frame, part, frame_count):
-    ffmpeg("-loop", "1", "-framerate", FPS, "-i", frame, "-frames:v", frame_count, "-an",
+def render(scene_playlist, part, frame_count):
+    ffmpeg("-f", "concat", "-safe", "0", "-i", scene_playlist, "-vf", f"fps={FPS}",
+           "-frames:v", frame_count, "-an",
            "-c:v", "libx264", "-threads", "3", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", part)
+
+
+def scene_intervals(scene, events, frame_count):
+    current = 0
+    state = ""
+    for cue in events:
+        start, stop = cue["start_frame"], cue["end_frame"]
+        if not current <= start < stop <= frame_count:
+            raise ValueError(f"Invalid cue frames in {scene.title}: {start}–{stop}")
+        if any(not 0 <= row < len(scene.code) or not scene.code[row] for row in cue["rows"]):
+            raise ValueError(f"Cue targets a missing line in {scene.title}: {cue['phrase']}")
+        if set(cue["parts"]) - VIDEO_PARTS or (cue["state"] and cue["state"] not in STATES):
+            raise ValueError(f"Unknown circuit part or state in {scene.title}: {cue['phrase']}")
+        if (cue["formula"] and not scene.math) or (cue["note"] and not scene.note):
+            raise ValueError(f"Cue targets missing slide content in {scene.title}: {cue['phrase']}")
+        if cue["plot"] and (scene.image is None or cue["plot"] not in PLOT_BOXES.keys() | PLOT_POINTS.keys()):
+            raise ValueError(f"Invalid plot cue in {scene.title}: {cue['phrase']}")
+        if start > current:
+            yield current, start, None, state
+        state = cue["state"] or state
+        yield start, stop, cue, state
+        current = stop
+    if current < frame_count:
+        yield current, frame_count, None, state
+
+
+def scene_playlist(folder, number, scene, events, frame_count):
+    playlist = folder / f"scene_{number:02d}.ffconcat"
+    content = ["ffconcat version 1.0"]
+    images = {}
+    for start, stop, cue, state in scene_intervals(scene, events, frame_count):
+        visual = cue or {}
+        key = (state, tuple(visual.get("parts", ())), tuple(visual.get("rows", ())),
+               visual.get("plot"), visual.get("formula"), visual.get("note"))
+        if key not in images:
+            image_file = folder / f"scene_{number:02d}_{len(images):02d}.png"
+            main_frame(scene, cue, state).save(image_file, compress_level=2)
+            images[key] = image_file
+        frame = images[key]
+        content.extend([f"file '{frame.name}'", f"option framerate {FPS}",
+                        f"duration {(stop - start) / FPS:.3f}"])
+    content.extend([f"file '{frame.name}'", f"option framerate {FPS}"])
+    playlist.write_text("\n".join(content) + "\n", encoding="utf-8")
+    return playlist
 
 
 def assemble(narration, movie):
@@ -402,14 +526,25 @@ def assemble(narration, movie):
     frame_counts = np.diff(frames_at_cut)
     if times[0] != 0 or not np.allclose(times * FPS, frames_at_cut, rtol=0, atol=1e-7) or np.any(frame_counts <= 0):
         raise ValueError(f"Scene cuts must start at zero and align to the {FPS} fps frame grid.")
+    audio = narration / "voz_en.m4a"
+    cue_file = narration / "destaques.json"
+    schedules = [()] * len(plan)
+    if cue_file.exists():
+        cue_data = read(cue_file)
+        with audio.open("rb") as source:
+            digest = file_digest(source, "sha256").hexdigest()
+        if cue_data["fps"] != FPS or cue_data["audio_sha256"] != digest:
+            raise ValueError("Regenerate the cues for this narration track and frame rate.")
+        if [row["title"] for row in cue_data["scenes"]] != [scene.title for scene in plan]:
+            raise ValueError("Cue titles must match the scene order.")
+        schedules = [row["cues"] for row in cue_data["scenes"]]
     with TemporaryDirectory(prefix="video_", dir=WORK) as folder:
         tmp = Path(folder)
-        frames = [tmp / f"scene_{n:02d}.png" for n in range(len(plan))]
-        clips = [frame.with_suffix(".mkv") for frame in frames]
-        for scene, frame in zip(plan, frames, strict=True):
-            main_frame(scene).save(frame)
+        playlists = [scene_playlist(tmp, n, scene, cues, count)
+                     for n, (scene, cues, count) in enumerate(zip(plan, schedules, frame_counts, strict=True))]
+        clips = [playlist.with_suffix(".mkv") for playlist in playlists]
         with ThreadPoolExecutor(max_workers=3) as pool:
-            list(pool.map(render, frames, clips, frame_counts))
+            list(pool.map(render, playlists, clips, frame_counts))
         chapters = [(times[i], scene.chapter) for i, scene in enumerate(plan) if scene.chapter]
         chapter_file = tmp / "chapters.txt"
         metadata = [";FFMETADATA1", "title=PSS/E with Python - From an empty case to a transient stability report"]
@@ -419,10 +554,13 @@ def assemble(narration, movie):
             print(f"{begin:7.2f} s  {title}", flush=True)
         chapter_file.write_text("\n".join(metadata) + "\n", encoding="utf-8")
         playlist = tmp / "video.ffconcat"
-        playlist.write_text("".join(f"file '{clip.as_posix()}'\n" for clip in clips), encoding="utf-8")
-        ffmpeg("-f", "concat", "-safe", "0", "-i", playlist, "-i", narration / "voz_en.m4a",
-               "-f", "ffmetadata", "-i", chapter_file, "-map", "0:v:0", "-map", "1:a:0",
-               "-map_metadata", "2", "-map_chapters", "2", "-c", "copy",
+        playlist.write_text("".join(f"file '{clip.name}'\n" for clip in clips), encoding="utf-8")
+        subtitles = narration / "captions.en.srt"
+        subtitle_input = ["-i", subtitles] if subtitles.is_file() else []
+        subtitle_map = ["-map", "3:s:0", "-c:s", "mov_text", "-metadata:s:s:0", "language=eng"] if subtitle_input else []
+        ffmpeg("-f", "concat", "-safe", "0", "-i", playlist, "-i", audio,
+               "-f", "ffmetadata", "-i", chapter_file, *subtitle_input, "-map", "0:v:0", "-map", "1:a:0",
+               "-map_metadata", "2", "-map_chapters", "2", "-c", "copy", *subtitle_map,
                "-metadata:s:a:0", "language=eng", "-movflags", "+faststart", movie)
         (WORK / "timing.json").write_text(json.dumps({"source": str(source), "duration": times[-1],
                              "scenes": [(float(t), s.title) for t, s in zip(times, plan)], "chapters": chapters}, indent=2),

@@ -13,11 +13,11 @@ import numpy as np
 
 
 HERE = Path(__file__).resolve().parent
-STAGING = HERE / "_construcao" / "narracao_neural"
+STAGING = HERE / "_construcao" / "narracao_guiada"
 MODEL_DIR = HERE / "_construcao" / "voz_neural"
 MODEL_NAME = "KittenTTS Mini 0.8"
-VOICE = "Kiki"
-SPEED = 1.0
+VOICE = "Jasper"
+SPEED = 0.97
 FPS = 25
 SAMPLE_RATE = 48_000
 SAMPLES_PER_FRAME = SAMPLE_RATE // FPS
@@ -29,25 +29,25 @@ RMS_THRESHOLD = 32768 * 10 ** (-48 / 20)
 
 SCRIPT = (
     ("Build a PSS®E study in Python",
-     "How long can a three-phase short circuit last before these two generators fall out of step? We'll build the network "
-     "in Python, simulate the fault, and turn the rotor angles into a report anyone can reproduce."),
+     "How long can these two generators stay in step during a three-phase short circuit? We'll build this network in Python, "
+     "put a fault on bus one oh two, and see how the clearing time changes the rotor angles. Let's get into it!"),
     ("Select the Python interpreter",
      "Open PowerShell in your project folder and point this variable at Python three eleven. Use the sixty-four-bit "
      "interpreter matched to your version of P double S E. Check the version, then install NumPy and Matplotlib in that "
      "same environment if they're missing."),
     ("Initialize the engine",
-     "Start the simulator by importing the installed release and P S S P Y and initializing the bus table. Watch the "
-     "return code: zero means the call succeeded. Our checked function stops on errors and tells you which operation failed. "
+     "Import the installed release and P S S P Y. Initialize the bus table. A zero return code means the call succeeded. "
+     "Our checked function stops on errors and tells you which operation failed. "
      "The execution log keeps the details."),
     ("Start an empty case and add buses",
      "Create an empty case on a hundred M V A base and loop over three bus records. Bus one oh one holds the P V generator. "
      "The fault will hit one oh two. Bus two oh one is the swing bus. All three operate at two hundred thirty kilovolts."),
     ("Add generation and demand",
-     "Plant data sets the regulated voltage. Machine data adds each generator and sets its own M V A base. Then place our "
-     "load at bus two oh one. That's a hundred forty megawatts and twenty-five megavars of demand."),
+     "Plant data sets the regulated voltage. Machine data creates the generators. G one goes on bus one oh one, and G two "
+     "goes on bus two oh one. Then load data adds a hundred forty megawatts and twenty-five megavars at bus two oh one."),
     ("Connect the three branches",
-     "Connect two branches through bus one oh two and a third directly between the generators. The Python "
-     "loop gives each branch a circuit I D and its reactance. Keep those I Ds: you'll use them to check the trips."),
+     "From bus one oh one to bus one oh two, that's the first branch. From bus one oh two to bus two oh one, that's the second. "
+     "The direct line connects the two generator buses. Each row gives Python the circuit I D and the reactance."),
     ("Solve and inspect the power flow",
      "Run Newton power flow and check that it converged. The generators share the active load, and the generator bus voltages "
      "match their setpoints. Save the solved case and export the raw data. Then reopen the exported file to verify it."),
@@ -62,35 +62,34 @@ SCRIPT = (
      "At one second into the run, apply a solid three-phase short circuit at bus one oh two. Add the fault duration to get the "
      "clearing time. That's when both lines incident to the fault bus open. The direct route stays energized."),
     ("Run, clear and verify the trips",
-     "Advance to the scheduled fault time and apply the fault before running to the clearing time. Remove the fault and trip the bus at the same simulation "
-     "instant. Check all three branch statuses and run to fifteen seconds. Read back the achieved times from the integration grid."),
+     "Run to the fault time and read the actual start time. Apply the solid fault, then advance to the clearing time. "
+     "Read the actual clearing time. Clear the fault and trip bus one oh two at that same instant."),
     ("Inspect the post-fault network",
-     "After clearing, both sections of the faulted route are open. The direct line still connects the "
-     "generators, and the load remains at bus two oh one. The branch status checks prove the switching matched this diagram."),
+     "Look at the two open sections. The direct line still connects G one and G two, and the load stays connected at bus "
+     "two oh one. Check branch status zero for the open lines and one for the direct line. Now finish the run at fifteen seconds."),
     ("Run the complete lab",
-     "Run this PowerShell command with a fresh output folder. Python builds the network from scratch, solves it, sets up "
-     "dynamics, and runs the fault sequence. Follow the execution log. The finished run leaves a solved case, native channel "
-     "files, and results for both clearing times."),
+     "Run this PowerShell command with a fresh output folder. Python builds the network, solves it, and runs the fault sequence. "
+     "Look at these two results. The two hundred eighty millisecond case stays stable. The five hundred thirty millisecond case loses synchronism."),
     ("Read the .out and unwrap the angles",
      "Read the native dot out file with Dyntools. Subtract the two rotor angles and unwrap the difference so you can track "
      "their separation continuously, even through a full turn. Keep both individual angles, then export the arrays to C S V."),
     ("Compare stable and unstable swings",
-     "Watch the swing die away after the short fault, while the long fault drives the rotor angles farther apart. The marked "
-     "point is their first full electrical turn relative to each other. You've just spotted a pole slip!"),
+     "Look at the shaded fault intervals. Clear after two hundred eighty milliseconds, and the relative angle swings and settles. "
+     "Wait five hundred thirty milliseconds, and the separation keeps growing. At this dot the rotors have separated by one full electrical turn. "
+     "That's the first pole slip!"),
     ("Bracket the critical clearing time",
      "Find one stable fault duration and one unstable duration. Test the midpoint and keep the half that still contains the "
-     "transition. The fine sweep puts the limit at just over four hundred and nine milliseconds for this operating point "
-     "and switching sequence."),
+     "transition. When that gap is one fine integration step wide, the midpoint estimate is just over four hundred and nine milliseconds."),
     ("Build the engineering report",
-     "Plot the rotor angles from the channel C S Vs, and read the clearing-time estimate from the J S O N summary. Include "
-     "the power flow, fault settings, and achieved event times. That gives another student everything they need to check your run."),
+     "Read the stable case C S V. Plot the relative rotor angle against time and save the figure. Open the J S O N summary, "
+     "then take the clearing-time estimate from the final sweep entry. Now we have the data for the engineering report."),
     ("Export and open the report",
-     "Run the report builder and open the H T M L file. Check the solved voltages and power balance first. Then review the rotor "
-     "curves and clearing-time bracket. The builder saves both plots next to the report, ready for your write-up."),
+     "Run the report builder and open the H T M L file. That's where the solved voltages, rotor curves, and clearing-time bracket "
+     "come together. Look beside the report for the angle plot and sweep plot. You can use both figures in your write-up."),
     ("Change the duration and predict the result",
-     "Predict what happens if you let the fault run for three hundred eighty or four hundred thirty milliseconds. Run both "
-     "in a new directory and check the relative angle for pole slip. Then try two durations closer to the boundary. "
-     "If a slip appears, record when it happens."),
+     "Let's test your prediction with a fault on bus one oh two. Try three hundred eighty milliseconds, then four hundred thirty "
+     "milliseconds. Run both in a new directory. Compare the stable and unstable results. Then choose two durations closer to the boundary "
+     "and check the relative rotor angles."),
 )
 
 
