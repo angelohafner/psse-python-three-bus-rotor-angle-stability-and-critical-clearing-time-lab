@@ -48,4 +48,7 @@ This path reads the included RAW and DYR, reduces the network and integrates the
 
 The English lesson walks through building the case, applying and clearing the short circuit, and reading the plots. The circuit, the code and the rotor-angle curves are highlighted as the narrator names them. [Watch the 4-minute 34-second lesson on YouTube](https://www.youtube.com/watch?v=tsWwNZzuw4A).
 
+- [Download the revised MP4](https://github.com/angelohafner/psse-python-three-bus-rotor-angle-stability-and-critical-clearing-time-lab/releases/download/v1.0.0/psse_with_python_from_scratch_en.mp4)
+- [Download the editable kit](https://github.com/angelohafner/psse-python-three-bus-rotor-angle-stability-and-critical-clearing-time-lab/releases/download/v1.0.0/kit_editavel_psse_python.zip)
+
 The [chapter list](media/chapters.txt) and [English captions](media/captions.en.srt) are included.

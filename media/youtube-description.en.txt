@@ -1,6 +1,9 @@
 Get the Python code, editable cases, plots, and reproducible lab on GitHub.
 https://github.com/angelohafner/psse-python-three-bus-rotor-angle-stability-and-critical-clearing-time-lab
 
+Download the revised MP4 and editable kit.
+https://github.com/angelohafner/psse-python-three-bus-rotor-angle-stability-and-critical-clearing-time-lab/releases/tag/v1.0.0
+
 Build a three-bus power system from scratch with PSS®E and Python. As the narration names a bus, generator, load, or branch, the circuit and its corresponding Python code light up. See exactly when the short appears at bus 102 and when the two faulted branches open.
 
 The 280 ms case stays in synchronism. The 530 ms case loses synchronism. Use a sweep to estimate a critical clearing time of about 409.1 ms for this operating point and switching sequence. Then generate an HTML report from the exported data. The repository includes an independent SciPy model you can run without PSS®E.
