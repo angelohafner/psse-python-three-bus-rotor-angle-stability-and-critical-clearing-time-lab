@@ -46,4 +46,6 @@ This path reads the included RAW and DYR, reduces the network and integrates the
 
 ## Video lesson
 
-The English lesson walks through building the case, applying and clearing the short circuit, and reading the plots. The [chapter list](media/chapters.txt) and [English captions](media/captions.en.srt) are included.
+The English lesson walks through building the case, applying and clearing the short circuit, and reading the plots. [Watch the 4-minute 30-second lesson on YouTube](https://www.youtube.com/watch?v=IMCUip7GW3s).
+
+The [chapter list](media/chapters.txt) and [English captions](media/captions.en.srt) are included.
