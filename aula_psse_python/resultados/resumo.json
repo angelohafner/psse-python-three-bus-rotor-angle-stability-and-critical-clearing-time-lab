@@ -1,0 +1,235 @@
+{
+  "origem": "PSS/E psspy, criado a partir de caso vazio",
+  "versao_psse": [
+    "PSS(R)E Xplore                  ",
+    35,
+    6,
+    4,
+    "November 5, 2024              ",
+    "2024_11_5_2013_8aab08a0                                                                                                             "
+  ],
+  "base_mva": 100.0,
+  "tensao_nominal_kv": 230.0,
+  "cenario": {
+    "geradores": [
+      [
+        101,
+        "1"
+      ],
+      [
+        201,
+        "1"
+      ]
+    ],
+    "barra_em_falta": 102,
+    "trechos_a_isolar": [
+      [
+        101,
+        102,
+        "1"
+      ],
+      [
+        102,
+        201,
+        "1"
+      ]
+    ],
+    "circuito_remanescente": [
+      101,
+      201,
+      "1"
+    ],
+    "frequencia_hz": 60.0,
+    "aplicacao_s": 1.0,
+    "fim_s": 15.0,
+    "duracoes_ms": [
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      400,
+      500,
+      650,
+      800,
+      1000
+    ],
+    "exemplos_ms": [
+      280,
+      530
+    ],
+    "passos_por_ciclo": [
+      16,
+      32
+    ]
+  },
+  "fluxo_de_potencia": [
+    {
+      "barra": 101,
+      "id": "1",
+      "p_mw": 70.0,
+      "q_mvar": 9.85189437866211,
+      "v_pu": 1.029999852180481
+    },
+    {
+      "barra": 201,
+      "id": "1",
+      "p_mw": 70.00009155273438,
+      "q_mvar": 25.74315071105957,
+      "v_pu": 1.0199999809265137
+    }
+  ],
+  "fluxo_barras": [
+    {
+      "barra": 101,
+      "nome": "G1",
+      "tipo": 2,
+      "v_pu": 1.029999852180481,
+      "angulo_deg": 8.621950149536133
+    },
+    {
+      "barra": 102,
+      "nome": "FAULT",
+      "tipo": 1,
+      "v_pu": 1.02774977684021,
+      "angulo_deg": 7.674716472625732
+    },
+    {
+      "barra": 201,
+      "nome": "G2",
+      "tipo": 3,
+      "v_pu": 1.0199999809265137,
+      "angulo_deg": 0.0
+    }
+  ],
+  "fluxo_ramos": [
+    {
+      "de": 101,
+      "para": 102,
+      "id": "1",
+      "p_mw": 35.000083923339844,
+      "q_mvar": 4.924612045288086
+    },
+    {
+      "de": 102,
+      "para": 101,
+      "id": "1",
+      "p_mw": -35.000083923339844,
+      "q_mvar": -4.335839748382568
+    },
+    {
+      "de": 102,
+      "para": 201,
+      "id": "1",
+      "p_mw": 34.999969482421875,
+      "q_mvar": 4.338838577270508
+    },
+    {
+      "de": 201,
+      "para": 102,
+      "id": "1",
+      "p_mw": -34.999969482421875,
+      "q_mvar": 0.3714105486869812
+    },
+    {
+      "de": 101,
+      "para": 201,
+      "id": "1",
+      "p_mw": 34.99993896484375,
+      "q_mvar": 4.927281856536865
+    },
+    {
+      "de": 201,
+      "para": 101,
+      "id": "1",
+      "p_mw": -34.99993896484375,
+      "q_mvar": 0.37174004316329956
+    }
+  ],
+  "validacao_fluxo": {
+    "convergiu": true,
+    "desbalanco_mva": 0.0030280512291938066,
+    "residuo_ativo_mw": 9.1552734375e-05,
+    "raw_reaberto": true
+  },
+  "controle_sem_falta": {
+    "passo_ms": 0.5208333333333334,
+    "duracao_nominal_ms": null,
+    "duracao_medida_ms": null,
+    "aplicacao_s": null,
+    "eliminacao_s": null,
+    "fim_s": 15.000320434570312,
+    "classificacao": "estável",
+    "escorregamento_s": null,
+    "angulo_max_deg": 13.116091251373291,
+    "angulo_min_deg": 13.116091251373291,
+    "angulo_final_deg": 13.116091251373291,
+    "amplitude_final_pp_deg": 0.0,
+    "velocidade_relativa_final_max_hz": 6.258104168210821e-07,
+    "v_max_sob_falta_pu": null,
+    "erro_cinematico_rms_deg_por_amostra": 1.1130610500512181e-07,
+    "amplitude_pre_falta_pp_deg": 0.0,
+    "amostras": 28808
+  },
+  "cct": [
+    {
+      "passo_ms": 1.0416666666666667,
+      "limite_estavel_ms": 408.3271026611328,
+      "limite_instavel_ms": 409.36875343322754,
+      "estimativa_ms": 408.8479280471802
+    },
+    {
+      "passo_ms": 0.5208333333333334,
+      "limite_estavel_ms": 408.8479280471802,
+      "limite_instavel_ms": 409.36875343322754,
+      "estimativa_ms": 409.10834074020386
+    }
+  ],
+  "ensaios": [
+    {
+      "passo_ms": 0.5208333333333334,
+      "duracao_nominal_ms": 280.2083333333333,
+      "duracao_medida_ms": 280.20405769348145,
+      "aplicacao_s": 0.9999901056289673,
+      "eliminacao_s": 1.2801941633224487,
+      "fim_s": 15.000320434570312,
+      "classificacao": "estável",
+      "escorregamento_s": null,
+      "angulo_max_deg": 79.5301628112793,
+      "angulo_min_deg": -18.285804748535156,
+      "angulo_final_deg": 22.17669677734375,
+      "amplitude_final_pp_deg": 0.253814697265625,
+      "velocidade_relativa_final_max_hz": 0.0037169968709349632,
+      "v_max_sob_falta_pu": 3.0241700255118076e-09,
+      "erro_cinematico_rms_deg_por_amostra": 2.3938183070778697e-05,
+      "amplitude_pre_falta_pp_deg": 0.0,
+      "amostras": 28810,
+      "duracao_solicitada_ms": 280,
+      "csv": "estavel.csv",
+      "out": "estavel.out"
+    },
+    {
+      "passo_ms": 0.5208333333333334,
+      "duracao_nominal_ms": 530.2083333333333,
+      "duracao_medida_ms": 530.2002429962158,
+      "aplicacao_s": 0.9999901056289673,
+      "eliminacao_s": 1.530190348625183,
+      "fim_s": 15.000320434570312,
+      "classificacao": "instável",
+      "escorregamento_s": 1.7869572639465332,
+      "angulo_max_deg": 27409.2880859375,
+      "angulo_min_deg": 13.116091251373291,
+      "angulo_final_deg": 27409.2880859375,
+      "amplitude_final_pp_deg": 4257.153564453125,
+      "velocidade_relativa_final_max_hz": 6.26881767064333,
+      "v_max_sob_falta_pu": 3.0241700255118076e-09,
+      "erro_cinematico_rms_deg_por_amostra": 0.0007074609912104456,
+      "amplitude_pre_falta_pp_deg": 0.0,
+      "amostras": 28810,
+      "duracao_solicitada_ms": 530,
+      "csv": "instavel.csv",
+      "out": "instavel.out"
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "voice": "Kiki",
+  "model": "KittenTTS Mini 0.8",
+  "model_sha256": {
+    "config.json": "6b160bc9b19e24ecb21e84bc14f8a7da21fdf47ec72d42450bc5cf514b61804a",
+    "kitten_tts_mini_v0_8.onnx": "0f5bbae4fc4800c98dbc544a87ecfa79510de2fb8222db30d12e5bfe9177df91",
+    "voices.npz": "40ad2638952b77b7b2f30127e2608e169fc69dd256b53bd8aaa3409a33193c42"
+  },
+  "offline": true,
+  "speech_speed": 1.0,
+  "fps": 25,
+  "duration": 270.16,
+  "gain_db": -0.03,
+  "scenes": [
+    [
+      0.0,
+      "Build a PSS®E study in Python"
+    ],
+    [
+      12.16,
+      "Select the Python interpreter"
+    ],
+    [
+      27.68,
+      "Initialize the engine"
+    ],
+    [
+      45.4,
+      "Start an empty case and add buses"
+    ],
+    [
+      60.6,
+      "Add generation and demand"
+    ],
+    [
+      73.36,
+      "Connect the three branches"
+    ],
+    [
+      86.0,
+      "Solve and inspect the power flow"
+    ],
+    [
+      100.2,
+      "Convert the case for dynamics"
+    ],
+    [
+      115.56,
+      "Choose channels and save a snapshot"
+    ],
+    [
+      130.12,
+      "Define the fault-clearing event"
+    ],
+    [
+      143.52,
+      "Run, clear and verify the trips"
+    ],
+    [
+      158.6,
+      "Inspect the post-fault network"
+    ],
+    [
+      170.56,
+      "Run the complete lab"
+    ],
+    [
+      186.6,
+      "Read the .out and unwrap the angles"
+    ],
+    [
+      201.56,
+      "Compare stable and unstable swings"
+    ],
+    [
+      213.6,
+      "Bracket the critical clearing time"
+    ],
+    [
+      229.48,
+      "Build the engineering report"
+    ],
+    [
+      242.92,
+      "Export and open the report"
+    ],
+    [
+      256.32,
+      "Change the duration and predict the result"
+    ]
+  ],
+  "alignment": [
+    {
+      "scene": 1,
+      "title": "Build a PSS®E study in Python",
+      "text": "How long can a three-phase short circuit last before these two generators fall out of step? We'll build the network in Python, simulate the fault, and turn the rotor angles into a report anyone can reproduce.",
+      "words": 36,
+      "speech_seconds": 11.82,
+      "window_seconds": 12.16,
+      "wpm": 182.7,
+      "onset_seconds": 0.11,
+      "tail_seconds": 0.24
+    },
+    {
+      "scene": 2,
+      "title": "Select the Python interpreter",
+      "text": "Open PowerShell in your project folder and point this variable at Python three eleven. Use the sixty-four-bit interpreter matched to your version of P double S E. Check the version, then install NumPy and Matplotlib in that same environment if they're missing.",
+      "words": 42,
+      "speech_seconds": 15.18,
+      "window_seconds": 15.52,
+      "wpm": 166.0,
+      "onset_seconds": 0.11,
+      "tail_seconds": 0.23
+    },
+    {
+      "scene": 3,
+      "title": "Initialize the engine",
+      "text": "Start the simulator by importing the installed release and P S S P Y and initializing the bus table. Watch the return code: zero means the call succeeded. Our checked function stops on errors and tells you which operation failed. The execution log keeps the details.",
+      "words": 46,
+      "speech_seconds": 17.37,
+      "window_seconds": 17.72,
+      "wpm": 158.9,
+      "onset_seconds": 0.11,
+      "tail_seconds": 0.24
+    },
+    {
+      "scene": 4,
+      "title": "Start an empty case and add buses",
+      "text": "Create an empty case on a hundred M V A base and loop over three bus records. Bus one oh one holds the P V generator. The fault will hit one oh two. Bus two oh one is the swing bus. All three operate at two hundred thirty kilovolts.",
+      "words": 49,
+      "speech_seconds": 14.83,
+      "window_seconds": 15.2,
+      "wpm": 198.2,
+      "onset_seconds": 0.11,
+      "tail_seconds": 0.26
+    },
+    {
+      "scene": 5,
+      "title": "Add generation and demand",
+      "text": "Plant data sets the regulated voltage. Machine data adds each generator and sets its own M V A base. Then place our load at bus two oh one. That's a hundred forty megawatts and twenty-five megavars of demand.",
+      "words": 38,
+      "speech_seconds": 12.39,
+      "window_seconds": 12.76,
+      "wpm": 184.0,
+      "onset_seconds": 0.11,
+      "tail_seconds": 0.26
+    },
+    {
+      "scene": 6,
+      "title": "Connect the three branches",
+      "text": "Connect two branches through bus one oh two and a third directly between the generators. The Python loop gives each branch a circuit I D and its reactance. Keep those I Ds: you'll use them to check the trips.",
+      "words": 39,
+      "speech_seconds": 12.29,
+      "window_seconds": 12.64,
+      "wpm": 190.4,
+      "onset_seconds": 0.11,
+      "tail_seconds": 0.24
+    },
+    {
+      "scene": 7,
+      "title": "Solve and inspect the power flow",
+      "text": "Run Newton power flow and check that it converged. The generators share the active load, and the generator bus voltages match their setpoints. Save the solved case and export the raw data. Then reopen the exported file to verify it.",
+      "words": 40,
+      "speech_seconds": 13.85,
+      "window_seconds": 14.2,
+      "wpm": 173.3,
+      "onset_seconds": 0.11,
+      "tail_seconds": 0.24
+    },
+    {
+      "scene": 8,
+      "title": "Convert the case for dynamics",
+      "text": "Convert the load to constant impedance and convert the generators for dynamics. Order, factor, and solve that network. Then read the classical machine models from the generated D Y R file. Each machine's inertia and damping shape the rotor response.",
+      "words": 40,
+      "speech_seconds": 14.99,
+      "window_seconds": 15.36,
+      "wpm": 160.1,
+      "onset_seconds": 0.11,
+      "tail_seconds": 0.26
+    },
+    {
+      "scene": 9,
+      "title": "Choose channels and save a snapshot",
+      "text": "Set up channels for rotor angles and speeds, electrical powers, and the voltage at the fault bus. Save them in a snapshot. Before each trial, restore that snapshot with the converted case. Then start a fresh dot out file for the native results.",
+      "words": 43,
+      "speech_seconds": 14.22,
+      "window_seconds": 14.56,
+      "wpm": 181.4,
+      "onset_seconds": 0.11,
+      "tail_seconds": 0.23
+    },
+    {
+      "scene": 10,
+      "title": "Define the fault-clearing event",
+      "text": "At one second into the run, apply a solid three-phase short circuit at bus one oh two. Add the fault duration to get the clearing time. That's when both lines incident to the fault bus open. The direct route stays energized.",
+      "words": 41,
+      "speech_seconds": 13.06,
+      "window_seconds": 13.4,
+      "wpm": 188.4,
+      "onset_seconds": 0.11,
+      "tail_seconds": 0.23
+    },
+    {
+      "scene": 11,
+      "title": "Run, clear and verify the trips",
+      "text": "Advance to the scheduled fault time and apply the fault before running to the clearing time. Remove the fault and trip the bus at the same simulation instant. Check all three branch statuses and run to fifteen seconds. Read back the achieved times from the integration grid.",
+      "words": 47,
+      "speech_seconds": 14.71,
+      "window_seconds": 15.08,
+      "wpm": 191.7,
+      "onset_seconds": 0.11,
+      "tail_seconds": 0.26
+    },
+    {
+      "scene": 12,
+      "title": "Inspect the post-fault network",
+      "text": "After clearing, both sections of the faulted route are open. The direct line still connects the generators, and the load remains at bus two oh one. The branch status checks prove the switching matched this diagram.",
+      "words": 36,
+      "speech_seconds": 11.6,
+      "window_seconds": 11.96,
+      "wpm": 186.2,
+      "onset_seconds": 0.11,
+      "tail_seconds": 0.25
+    },
+    {
+      "scene": 13,
+      "title": "Run the complete lab",
+      "text": "Run this PowerShell command with a fresh output folder. Python builds the network from scratch, solves it, sets up dynamics, and runs the fault sequence. Follow the execution log. The finished run leaves a solved case, native channel files, and results for both clearing times.",
+      "words": 45,
+      "speech_seconds": 15.7,
+      "window_seconds": 16.04,
+      "wpm": 172.0,
+      "onset_seconds": 0.11,
+      "tail_seconds": 0.23
+    },
+    {
+      "scene": 14,
+      "title": "Read the .out and unwrap the angles",
+      "text": "Read the native dot out file with Dyntools. Subtract the two rotor angles and unwrap the difference so you can track their separation continuously, even through a full turn. Keep both individual angles, then export the arrays to C S V.",
+      "words": 41,
+      "speech_seconds": 14.62,
+      "window_seconds": 14.96,
+      "wpm": 168.3,
+      "onset_seconds": 0.11,
+      "tail_seconds": 0.23
+    },
+    {
+      "scene": 15,
+      "title": "Compare stable and unstable swings",
+      "text": "Watch the swing die away after the short fault, while the long fault drives the rotor angles farther apart. The marked point is their first full electrical turn relative to each other. You've just spotted a pole slip!",
+      "words": 38,
+      "speech_seconds": 11.67,
+      "window_seconds": 12.04,
+      "wpm": 195.4,
+      "onset_seconds": 0.11,
+      "tail_seconds": 0.26
+    },
+    {
+      "scene": 16,
+      "title": "Bracket the critical clearing time",
+      "text": "Find one stable fault duration and one unstable duration. Test the midpoint and keep the half that still contains the transition. The fine sweep puts the limit at just over four hundred and nine milliseconds for this operating point and switching sequence.",
+      "words": 42,
+      "speech_seconds": 15.51,
+      "window_seconds": 15.88,
+      "wpm": 162.5,
+      "onset_seconds": 0.11,
+      "tail_seconds": 0.26
+    },
+    {
+      "scene": 17,
+      "title": "Build the engineering report",
+      "text": "Plot the rotor angles from the channel C S Vs, and read the clearing-time estimate from the J S O N summary. Include the power flow, fault settings, and achieved event times. That gives another student everything they need to check your run.",
+      "words": 43,
+      "speech_seconds": 13.07,
+      "window_seconds": 13.44,
+      "wpm": 197.4,
+      "onset_seconds": 0.11,
+      "tail_seconds": 0.26
+    },
+    {
+      "scene": 18,
+      "title": "Export and open the report",
+      "text": "Run the report builder and open the H T M L file. Check the solved voltages and power balance first. Then review the rotor curves and clearing-time bracket. The builder saves both plots next to the report, ready for your write-up.",
+      "words": 41,
+      "speech_seconds": 13.03,
+      "window_seconds": 13.4,
+      "wpm": 188.8,
+      "onset_seconds": 0.11,
+      "tail_seconds": 0.26
+    },
+    {
+      "scene": 19,
+      "title": "Change the duration and predict the result",
+      "text": "Predict what happens if you let the fault run for three hundred eighty or four hundred thirty milliseconds. Run both in a new directory and check the relative angle for pole slip. Then try two durations closer to the boundary. If a slip appears, record when it happens.",
+      "words": 48,
+      "speech_seconds": 13.5,
+      "window_seconds": 13.84,
+      "wpm": 213.3,
+      "onset_seconds": 0.11,
+      "tail_seconds": 0.23
+    }
+  ]
+}

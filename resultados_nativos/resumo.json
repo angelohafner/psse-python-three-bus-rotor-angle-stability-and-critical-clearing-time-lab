@@ -1,0 +1,99 @@
+{
+  "fluxo_de_potencia": [
+    {
+      "barra": 101,
+      "id": "1",
+      "p_mw": 70.0,
+      "q_mvar": 9.851825714111328,
+      "v_pu": 1.0299999713897705
+    },
+    {
+      "barra": 201,
+      "id": "1",
+      "p_mw": 69.99984741210938,
+      "q_mvar": 25.743167877197266,
+      "v_pu": 1.0199999809265137
+    }
+  ],
+  "controle_sem_falta": {
+    "passo_ms": 0.5208333333333334,
+    "duracao_nominal_ms": null,
+    "duracao_medida_ms": null,
+    "aplicacao_s": null,
+    "eliminacao_s": null,
+    "fim_s": 15.000320434570312,
+    "classificacao": "estável",
+    "escorregamento_s": null,
+    "angulo_max_deg": 13.116056442260742,
+    "angulo_min_deg": 13.116056442260742,
+    "angulo_final_deg": 13.116056442260742,
+    "amplitude_final_pp_deg": 0.0,
+    "velocidade_relativa_final_max_hz": 0.0,
+    "v_max_sob_falta_pu": null,
+    "erro_cinematico_rms_deg_por_amostra": 0.0,
+    "amplitude_pre_falta_pp_deg": 0.0,
+    "amostras": 28808
+  },
+  "cct": [
+    {
+      "passo_ms": 1.0416666666666667,
+      "limite_estavel_ms": 408.3271026611328,
+      "limite_instavel_ms": 409.36875343322754,
+      "estimativa_ms": 408.8479280471802
+    },
+    {
+      "passo_ms": 0.5208333333333334,
+      "limite_estavel_ms": 408.8479280471802,
+      "limite_instavel_ms": 409.36875343322754,
+      "estimativa_ms": 409.10834074020386
+    }
+  ],
+  "ensaios": [
+    {
+      "passo_ms": 0.5208333333333334,
+      "duracao_nominal_ms": 280.2083333333333,
+      "duracao_medida_ms": 280.20405769348145,
+      "aplicacao_s": 0.9999901056289673,
+      "eliminacao_s": 1.2801941633224487,
+      "fim_s": 15.000320434570312,
+      "classificacao": "estável",
+      "escorregamento_s": null,
+      "angulo_max_deg": 79.53039360046387,
+      "angulo_min_deg": -18.28612518310547,
+      "angulo_final_deg": 22.176544189453125,
+      "amplitude_final_pp_deg": 0.25439453125,
+      "velocidade_relativa_final_max_hz": 0.0037231191527098417,
+      "v_max_sob_falta_pu": 3.024180683652844e-09,
+      "erro_cinematico_rms_deg_por_amostra": 2.3871438486837425e-05,
+      "amplitude_pre_falta_pp_deg": 0.0,
+      "amostras": 28810
+    },
+    {
+      "passo_ms": 0.5208333333333334,
+      "duracao_nominal_ms": 530.2083333333333,
+      "duracao_medida_ms": 530.2002429962158,
+      "aplicacao_s": 0.9999901056289673,
+      "eliminacao_s": 1.530190348625183,
+      "fim_s": 15.000320434570312,
+      "classificacao": "instável",
+      "escorregamento_s": 1.7869572639465332,
+      "angulo_max_deg": 27409.404296875,
+      "angulo_min_deg": 13.116056442260742,
+      "angulo_final_deg": 27409.404296875,
+      "amplitude_final_pp_deg": 4257.172119140625,
+      "velocidade_relativa_final_max_hz": 6.268860697746277,
+      "v_max_sob_falta_pu": 3.024180683652844e-09,
+      "erro_cinematico_rms_deg_por_amostra": 0.0007045488253520368,
+      "amplitude_pre_falta_pp_deg": 0.0,
+      "amostras": 28810
+    }
+  ],
+  "versao_psse": [
+    "PSS(R)E Xplore                  ",
+    35,
+    6,
+    4,
+    "November 5, 2024              ",
+    "2024_11_5_2013_8aab08a0                                                                                                             "
+  ]
+}

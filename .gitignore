@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv*/
+_construcao/
+runs/
+*.log
+*.mp4
+*.zip

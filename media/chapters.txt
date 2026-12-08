@@ -1,0 +1,10 @@
+00:00 The three-bus challenge
+00:12 Set up the psspy environment
+00:45 Build the network from scratch
+01:26 Solve and validate the power flow
+01:40 Configure dynamics and output channels
+02:10 Simulate the three-phase short circuit
+02:50 Execute and compare the trials
+03:33 Estimate the critical clearing time
+03:49 Generate plots, CSV data and a report
+04:16 Exercise: vary the fault duration

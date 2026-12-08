@@ -1,0 +1,378 @@
+1
+00:00:00,110 --> 00:00:04,300
+How long can a three-phase short circuit
+last before these two generators fall out
+
+2
+00:00:04,300 --> 00:00:05,380
+of step?
+
+3
+00:00:05,380 --> 00:00:09,120
+We'll build the network in Python,
+simulate the fault, and turn the rotor
+
+4
+00:00:09,120 --> 00:00:11,920
+angles into a report anyone can reproduce.
+
+5
+00:00:12,270 --> 00:00:17,520
+Open PowerShell in your project folder and
+point this variable at Python 3.11.
+
+6
+00:00:17,520 --> 00:00:22,100
+Use the sixty-four-bit interpreter matched
+to your version of PSS/E.
+
+7
+00:00:22,100 --> 00:00:26,720
+Check the version, then install NumPy and
+Matplotlib in that same environment if
+
+8
+00:00:26,720 --> 00:00:27,450
+they're missing.
+
+9
+00:00:27,790 --> 00:00:32,840
+Start the simulator by importing the
+installed release and psspy and
+
+10
+00:00:32,840 --> 00:00:35,020
+initializing the bus table.
+
+11
+00:00:35,020 --> 00:00:38,660
+Watch the return code: zero means the call
+succeeded.
+
+12
+00:00:38,660 --> 00:00:43,080
+Our checked function stops on errors and
+tells you which operation failed.
+
+13
+00:00:43,080 --> 00:00:45,160
+The execution log keeps the details.
+
+14
+00:00:45,510 --> 00:00:50,640
+Create an empty case on a hundred MVA base
+and loop over three bus records.
+
+15
+00:00:50,640 --> 00:00:53,440
+bus 101 holds the PV generator.
+
+16
+00:00:53,440 --> 00:00:55,460
+The fault will hit 102.
+
+17
+00:00:55,460 --> 00:00:57,720
+bus 201 is the swing bus.
+
+18
+00:00:57,720 --> 00:01:00,340
+All three operate at 230 kV.
+
+19
+00:01:00,710 --> 00:01:03,540
+Plant data sets the regulated voltage.
+
+20
+00:01:03,540 --> 00:01:07,520
+Machine data adds each generator and sets
+its own MVA base.
+
+21
+00:01:07,520 --> 00:01:09,740
+Then place our load at bus 201.
+
+22
+00:01:09,740 --> 00:01:13,100
+That's 140 megawatts and 25 MVAr of
+demand.
+
+23
+00:01:13,470 --> 00:01:18,800
+Connect two branches through bus 102 and a
+third directly between the generators.
+
+24
+00:01:18,800 --> 00:01:22,980
+The Python loop gives each branch a
+circuit ID and its reactance.
+
+25
+00:01:22,980 --> 00:01:25,760
+Keep those IDs: you'll use them to check
+the trips.
+
+26
+00:01:26,110 --> 00:01:29,340
+Run Newton power flow and check that it
+converged.
+
+27
+00:01:29,340 --> 00:01:33,700
+The generators share the active load, and
+the generator bus voltages match their
+
+28
+00:01:33,700 --> 00:01:37,360
+setpoints. Save the solved case and export
+the raw data.
+
+29
+00:01:37,360 --> 00:01:39,960
+Then reopen the exported file to verify
+it.
+
+30
+00:01:40,310 --> 00:01:45,040
+Convert the load to constant impedance and
+convert the generators for dynamics.
+
+31
+00:01:45,040 --> 00:01:47,980
+Order, factor, and solve that network.
+
+32
+00:01:47,980 --> 00:01:52,160
+Then read the classical machine models
+from the generated DYR file.
+
+33
+00:01:52,160 --> 00:01:55,300
+Each machine's inertia and damping shape
+the rotor response.
+
+34
+00:01:55,670 --> 00:02:00,160
+Set up channels for rotor angles and
+speeds, electrical powers, and the voltage
+
+35
+00:02:00,160 --> 00:02:01,640
+at the fault bus.
+
+36
+00:02:01,640 --> 00:02:03,320
+Save them in a snapshot.
+
+37
+00:02:03,320 --> 00:02:07,200
+Before each trial, restore that snapshot
+with the converted case.
+
+38
+00:02:07,200 --> 00:02:09,890
+Then start a fresh .out file for the
+native results.
+
+39
+00:02:10,230 --> 00:02:15,820
+At one second into the run, apply a solid
+three-phase short circuit at bus 102.
+
+40
+00:02:15,820 --> 00:02:18,420
+Add the fault duration to get the clearing
+time.
+
+41
+00:02:18,420 --> 00:02:21,540
+That's when both lines incident to the
+fault bus open.
+
+42
+00:02:21,540 --> 00:02:23,290
+The direct route stays energized.
+
+43
+00:02:23,630 --> 00:02:27,360
+Advance to the scheduled fault time and
+apply the fault before running to the
+
+44
+00:02:27,360 --> 00:02:28,620
+clearing time.
+
+45
+00:02:28,620 --> 00:02:32,100
+Remove the fault and trip the bus at the
+same simulation instant.
+
+46
+00:02:32,100 --> 00:02:35,740
+Check all three branch statuses and run to
+fifteen seconds.
+
+47
+00:02:35,740 --> 00:02:38,340
+Read back the achieved times from the
+integration grid.
+
+48
+00:02:38,710 --> 00:02:42,160
+After clearing, both sections of the
+faulted route are open.
+
+49
+00:02:42,160 --> 00:02:45,780
+The direct line still connects the
+generators, and the load remains at bus
+
+50
+00:02:45,780 --> 00:02:47,160
+201.
+
+51
+00:02:47,160 --> 00:02:50,310
+The branch status checks prove the
+switching matched this diagram.
+
+52
+00:02:50,670 --> 00:02:54,140
+Run this PowerShell command with a fresh
+output folder.
+
+53
+00:02:54,140 --> 00:02:58,340
+Python builds the network from scratch,
+solves it, sets up dynamics, and runs the
+
+54
+00:02:58,340 --> 00:02:59,640
+fault sequence.
+
+55
+00:02:59,640 --> 00:03:01,320
+Follow the execution log.
+
+56
+00:03:01,320 --> 00:03:05,400
+The finished run leaves a solved case,
+native channel files, and results for both
+
+57
+00:03:05,400 --> 00:03:06,370
+clearing times.
+
+58
+00:03:06,710 --> 00:03:09,720
+Read the native .out file with Dyntools.
+
+59
+00:03:09,720 --> 00:03:13,420
+Subtract the two rotor angles and unwrap
+the difference so you can track their
+
+60
+00:03:13,420 --> 00:03:17,360
+separation continuously, even through a
+full turn.
+
+61
+00:03:17,360 --> 00:03:21,330
+Keep both individual angles, then export
+the arrays to CSV.
+
+62
+00:03:21,670 --> 00:03:25,800
+Watch the swing die away after the short
+fault, while the long fault drives the
+
+63
+00:03:25,800 --> 00:03:27,920
+rotor angles farther apart.
+
+64
+00:03:27,920 --> 00:03:31,960
+The marked point is their first full
+electrical turn relative to each other.
+
+65
+00:03:31,960 --> 00:03:33,340
+You've just spotted a pole slip!
+
+66
+00:03:33,710 --> 00:03:38,060
+Find one stable fault duration and one
+unstable duration.
+
+67
+00:03:38,060 --> 00:03:42,560
+Test the midpoint and keep the half that
+still contains the transition.
+
+68
+00:03:42,560 --> 00:03:47,900
+The fine sweep puts the limit at just over
+409 milliseconds for this operating point
+
+69
+00:03:47,900 --> 00:03:49,220
+and switching sequence.
+
+70
+00:03:49,590 --> 00:03:53,520
+Plot the rotor angles from the channel
+CSVs, and read the clearing-time estimate
+
+71
+00:03:53,520 --> 00:03:56,240
+from the JSON summary.
+
+72
+00:03:56,240 --> 00:03:59,760
+Include the power flow, fault settings,
+and achieved event times.
+
+73
+00:03:59,760 --> 00:04:02,660
+That gives another student everything they
+need to check your run.
+
+74
+00:04:03,030 --> 00:04:06,580
+Run the report builder and open the HTML
+file.
+
+75
+00:04:06,580 --> 00:04:09,580
+Check the solved voltages and power
+balance first.
+
+76
+00:04:09,580 --> 00:04:12,540
+Then review the rotor curves and clearing-
+time bracket.
+
+77
+00:04:12,540 --> 00:04:16,060
+The builder saves both plots next to the
+report, ready for your write-up.
+
+78
+00:04:16,430 --> 00:04:21,540
+Predict what happens if you let the fault
+run for 380 or 430 milliseconds.
+
+79
+00:04:21,540 --> 00:04:25,220
+Run both in a new directory and check the
+relative angle for pole slip.
+
+80
+00:04:25,220 --> 00:04:27,940
+Then try two durations closer to the
+boundary.
+
+81
+00:04:27,940 --> 00:04:29,930
+If a slip appears, record when it happens.

@@ -1,0 +1,61 @@
+{
+  "metodo": "Modelo clássico reduzido; integração independente em SciPy",
+  "potencia_inicial_pu_base_rede": [
+    0.7000000000000001,
+    0.7000000000000001
+  ],
+  "cct": [
+    {
+      "passo_maximo_ms": 12.0,
+      "limite_estavel_ms": 407.39746093749994,
+      "limite_instavel_ms": 407.45849609374994,
+      "estimativa_ms": 407.42797851562494
+    },
+    {
+      "passo_maximo_ms": 6.0,
+      "limite_estavel_ms": 407.39746093749994,
+      "limite_instavel_ms": 407.45849609374994,
+      "estimativa_ms": 407.42797851562494
+    }
+  ],
+  "ensaios": [
+    {
+      "passo_ms": 1.0,
+      "duracao_nominal_ms": 280.0,
+      "duracao_medida_ms": 280.0,
+      "aplicacao_s": 1.0,
+      "eliminacao_s": 1.28,
+      "fim_s": 15.0,
+      "classificacao": "estável",
+      "escorregamento_s": null,
+      "angulo_max_deg": 79.79278759114722,
+      "angulo_min_deg": -18.405430920814098,
+      "angulo_final_deg": 22.17703961270115,
+      "amplitude_final_pp_deg": 0.2533029534814091,
+      "velocidade_relativa_final_max_hz": 0.0037079414308248317,
+      "v_max_sob_falta_pu": 0.0,
+      "erro_cinematico_rms_deg_por_amostra": 5.011967748887477e-07,
+      "amplitude_pre_falta_pp_deg": 0.0,
+      "amostras": 15001
+    },
+    {
+      "passo_ms": 1.0,
+      "duracao_nominal_ms": 530.0,
+      "duracao_medida_ms": 530.0,
+      "aplicacao_s": 1.0,
+      "eliminacao_s": 1.53,
+      "fim_s": 15.0,
+      "classificacao": "instável",
+      "escorregamento_s": 1.7810000000000001,
+      "angulo_max_deg": 27463.26775681441,
+      "angulo_min_deg": 13.116050572353908,
+      "angulo_final_deg": 27463.26775681441,
+      "amplitude_final_pp_deg": 4257.946875090798,
+      "velocidade_relativa_final_max_hz": 6.285132864513741,
+      "v_max_sob_falta_pu": 0.0,
+      "erro_cinematico_rms_deg_por_amostra": 9.845011842300332e-06,
+      "amplitude_pre_falta_pp_deg": 0.0,
+      "amostras": 15001
+    }
+  ]
+}

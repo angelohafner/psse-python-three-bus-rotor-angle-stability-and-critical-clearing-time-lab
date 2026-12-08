@@ -1,0 +1,12 @@
+{
+  "geradores": [[101, "1"], [201, "1"]],
+  "barra_em_falta": 102,
+  "trechos_a_isolar": [[101, 102, "1"], [102, 201, "1"]],
+  "circuito_remanescente": [101, 201, "1"],
+  "frequencia_hz": 60.0,
+  "aplicacao_s": 1.0,
+  "fim_s": 15.0,
+  "duracoes_ms": [50, 100, 150, 200, 250, 300, 400, 500, 650, 800, 1000],
+  "exemplos_ms": [280, 530],
+  "passos_por_ciclo": [16, 32]
+}
